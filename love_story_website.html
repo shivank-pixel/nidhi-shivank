@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Something for You 💗</title>
+<style>
+:root{--pink:#ff4f9a;--deep:#b83280;--ink:#71345e;--cream:#fff8fc}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(135deg,#fff1fa,#fce4f4 50%,#f5e9ff);min-height:100vh;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.float{position:absolute;bottom:-30px;animation:rise linear forwards;opacity:.65}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+main{position:relative;z-index:1;width:min(920px,92%);margin:0 auto;padding:34px 0 70px}
+.screen{display:none;min-height:calc(100vh - 70px);align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.screen.active{display:flex}
+.panel{width:min(680px,100%);padding:clamp(25px,6vw,58px);border:1px solid #ffd0e8;border-radius:28px;background:rgba(255,255,255,.78);box-shadow:0 18px 55px #d66ca52b;backdrop-filter:blur(8px)}
+.eyebrow{font:700 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#d45a9c}
+h1{font-size:clamp(2.1rem,7vw,4.3rem);line-height:1.08;margin:14px 0;color:#bd397f}
+h2{font-size:clamp(1.8rem,5vw,3rem);margin:10px 0 18px;color:#bd397f}
+p{font-size:clamp(1rem,2.6vw,1.2rem);line-height:1.7}
+.heart{font-size:54px;display:block;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.btn{padding:13px 25px;border-radius:30px;background:linear-gradient(100deg,#ec4f9b,#b64bd1);color:white;font:700 14px Arial,sans-serif;box-shadow:0 8px 20px #d94c9b45;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn.alt{background:#fff;color:#c3448c;border:1px solid #f4b6d6;box-shadow:none}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:25px}
+input[type=text],textarea{width:100%;padding:12px 14px;border:1px solid #efb9d7;border-radius:12px;background:#fffafd;color:#71345e;font:16px Arial;outline:none;margin:7px 0}
+textarea{min-height:80px;resize:vertical}
+.story-photo{width:145px;height:145px;object-fit:cover;border-radius:50%;border:5px solid white;box-shadow:0 8px 25px #d85b9b44;background:#ffe0f0}
+.journey{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left;margin:25px 0}
+.journey div{padding:16px;border-radius:16px;background:#fff3fa;border:1px solid #f8d3e7}
+.journey b{display:block;color:#bf4287;margin-bottom:6px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.photo{aspect-ratio:1;border-radius:15px;overflow:hidden;background:linear-gradient(135deg,#ffc9e5,#ead5ff);position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo label{position:absolute;inset:0;display:grid;place-items:center;color:#9d3c78;font:700 12px Arial;background:#fff5;cursor:pointer}
+.photo input{display:none}
+.note{font:12px Arial,sans-serif;color:#a66a8b}
+.final-heart{font-size:80px;animation:pulse 1.5s infinite}
+footer{font:12px Arial,sans-serif;color:#b77b9d;margin-top:24px}
+
+.music-player{position:fixed;right:16px;top:16px;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.music-btn,.music-upload{padding:10px 14px;border-radius:24px;background:#fff;color:#bd397f;border:1px solid #f2b8d6;box-shadow:0 5px 18px #d66ca52b;font:700 12px Arial,sans-serif}
+.music-upload{cursor:pointer}
+.music-upload input{display:none}
+.music-btn{cursor:pointer}
+@media(max-width:520px){.music-player{top:10px;right:10px}.music-btn,.music-upload{padding:8px 11px;font-size:11px}}
+
+@media(max-width:520px){.journey{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}main{padding-top:18px}.panel{border-radius:22px}}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+
+<div class="music-player" aria-label="Background music controls">
+  <audio id="bgMusic" loop preload="none">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+  <button id="musicToggle" class="music-btn" type="button" onclick="toggleMusic()" aria-label="Play background music">♫ <span id="musicLabel">Play music</span></button>
+  <label class="music-upload">Choose song
+    <input id="musicFile" type="file" accept="audio/*" onchange="loadMusicFile(this)">
+  </label>
+</div>
+
+<main>
+<section class="screen active" id="welcome">
+ <div class="panel">
+  <span class="heart">💗</span><div class="eyebrow">A tiny surprise</div>
+  <h1>Hey, someone special...</h1>
+  <p>I made a little corner of the internet just for you.<br>Ready to see it?</p>
+  <div class="actions"><button class="btn" onclick="go('question')">Open your surprise ✨</button></div>
+ </div>
+</section>
+<section class="screen" id="question">
+ <div class="panel">
+  <span class="heart">🥺</span><div class="eyebrow">One little question</div>
+  <h2>Will you make my days even more special?</h2>
+  <p>There is no pressure—just a little message from my heart.</p>
+  <div class="actions"><button class="btn" onclick="go('celebrate')">Of course! 💖</button><button class="btn alt" onclick="tease()">Let me think...</button></div>
+  <p class="note" id="tease"></p>
+ </div>
+</section>
+<section class="screen" id="celebrate">
+ <div class="panel">
+  <span class="heart">💞</span><div class="eyebrow">That made me smile</div>
+  <h2>Yay! You just made this moment beautiful.</h2>
+  <p>Now, here is a little story about why you mean so much to me.</p>
+  <div class="actions"><button class="btn" onclick="go('story')">See our special story →</button></div>
+ </div>
+</section>
+<section class="screen" id="story">
+ <div class="panel">
+  <img class="story-photo" id="cover" alt="Our photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect width='100%25' height='100%25' fill='%23ffd9eb'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' font-size='60'%3E💗%3C/text%3E%3C/svg%3E">
+  <div class="eyebrow" style="margin-top:18px">A story close to my heart</div>
+  <h2>Our Special Story</h2>
+  <p id="storyText">Every little conversation, every laugh, and every memory with you has become something I treasure. You make ordinary days feel a little more magical.</p>
+  <div class="actions"><button class="btn" onclick="go('journey')">Our journey →</button></div>
+ </div>
+</section>
+<section class="screen" id="journey">
+ <div class="panel">
+  <div class="eyebrow">Little things, big feelings</div><h2>Our Journey 🌷</h2>
+  <div class="journey">
+   <div><b>🌸 The beginning</b><span>When a simple hello became something special.</span></div>
+   <div><b>✨ The little moments</b><span>Smiles, silly talks, and memories I keep close.</span></div>
+   <div><b>💌 What I adore</b><span>Your smile, your heart, and the way you are.</span></div>
+   <div><b>🌙 What comes next</b><span>More memories, more laughter, one day at a time.</span></div>
+  </div>
+  <div class="actions"><button class="btn" onclick="go('memories')">Our memories →</button></div>
+ </div>
+</section>
+<section class="screen" id="memories">
+ <div class="panel">
+  <div class="eyebrow">A little gallery</div><h2>Memorable Moments 📸</h2>
+  <p>Add your favourite pictures in the empty frames.</p>
+  <div class="gallery">
+   <div class="photo"><label>＋ Add photo<input type="file" accept="image/*" onchange="addPhoto(this,0)"></label><img id="pic0" alt=""></div>
+   <div class="photo"><label>＋ Add photo<input type="file" accept="image/*" onchange="addPhoto(this,1)"></label><img id="pic1" alt=""></div>
+   <div class="photo"><label>＋ Add photo<input type="file" accept="image/*" onchange="addPhoto(this,2)"></label><img id="pic2" alt=""></div>
+   <div class="photo"><label>＋ Add photo<input type="file" accept="image/*" onchange="addPhoto(this,3)"></label><img id="pic3" alt=""></div>
+   <div class="photo"><label>＋ Add photo<input type="file" accept="image/*" onchange="addPhoto(this,4)"></label><img id="pic4" alt=""></div>
+   <div class="photo"><label>＋ Add photo<input type="file" accept="image/*" onchange="addPhoto(this,5)"></label><img id="pic5" alt=""></div>
+  </div>
+  <div class="actions"><button class="btn" onclick="go('ending')">One last thing… 💗</button></div>
+ </div>
+</section>
+<section class="screen" id="ending">
+ <div class="panel">
+  <div class="final-heart">❤️</div><div class="eyebrow">From my heart to yours</div>
+  <h2>Our Story Continues...</h2>
+  <p>Thank you for being you. Whatever the future brings, I hope it is filled with kindness, laughter, and beautiful moments.</p>
+  <p style="font-size:1.5rem">With love, <b id="signature">Someone who cares 💗</b></p>
+  <div class="actions"><button class="btn" onclick="go('welcome')">Read it again ↻</button></div>
+ </div>
+</section>
+<footer>Made with love 💗</footer>
+</main>
+<script>
+
+const bgMusic = document.getElementById('bgMusic');
+function updateMusicButton(playing){
+  document.getElementById('musicLabel').textContent = playing ? 'Pause music' : 'Play music';
+  document.getElementById('musicToggle').setAttribute('aria-label', playing ? 'Pause background music' : 'Play background music');
+}
+async function toggleMusic(){
+  if(bgMusic.paused){
+    try{ await bgMusic.play(); updateMusicButton(true); }
+    catch(err){ alert('Please choose an MP3 song using “Choose song”, then press Play music.'); }
+  }else{ bgMusic.pause(); updateMusicButton(false); }
+}
+function loadMusicFile(input){
+  const file = input.files && input.files[0];
+  if(!file) return;
+  bgMusic.src = URL.createObjectURL(file);
+  bgMusic.load();
+  bgMusic.play().then(()=>updateMusicButton(true)).catch(()=>updateMusicButton(false));
+}
+bgMusic.addEventListener('ended',()=>updateMusicButton(false));
+
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(id==='celebrate')burst();}
+function tease(){document.getElementById('tease').textContent='Take your time… this little surprise will wait for you. 💕';}
+function addPhoto(input,n){const file=input.files&&input.files[0];if(!file)return;const reader=new FileReader();reader.onload=e=>{const img=document.getElementById('pic'+n);img.src=e.target.result;img.parentElement.querySelector('label').style.display='none';};reader.readAsDataURL(file);}
+function floatHeart(){const el=document.createElement('span');el.className='float';el.textContent=['♡','♥','💗','✦'][Math.floor(Math.random()*4)];el.style.left=Math.random()*100+'%';el.style.fontSize=(12+Math.random()*20)+'px';el.style.animationDuration=(7+Math.random()*7)+'s';document.getElementById('hearts').appendChild(el);setTimeout(()=>el.remove(),15000);}
+setInterval(floatHeart,650);
+function burst(){for(let i=0;i<28;i++)setTimeout(floatHeart,i*45);}
+</script>
+</body>
+</html>
